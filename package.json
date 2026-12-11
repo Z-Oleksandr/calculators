@@ -30,11 +30,11 @@
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
-        "eslint": "^10.15.0",
-        "globals": "^17.14.0",
+        "eslint": "^10.16.0",
+        "globals": "^17.15.0",
         "jsdom": "^31.0.1",
-        "prettier": "^3.10.1",
+        "prettier": "^3.10.2",
         "webpack": "^5.113.0",
-        "webpack-cli": "^7.3.1"
+        "webpack-cli": "^7.3.3"
     }
 }
