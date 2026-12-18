@@ -4,12 +4,14 @@ on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -46,7 +48,8 @@ jobs:
           load: true
           tags: calculators:ci
           cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # Only main writes the layer cache; PR runs read it.
+          cache-to: ${{ github.event_name == 'push' && 'type=gha,mode=max' || '' }}
       - name: Smoke test image
         run: |
           docker run -d --name app --read-only --tmpfs /tmp --cap-drop ALL \
