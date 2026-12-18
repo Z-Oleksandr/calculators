@@ -20,6 +20,10 @@ updates:
       interval: weekly
     commit-message:
       prefix: "chore(docker)"
+    # The image, ci.yml node-version, engines and the README move to a new Node major together, by hand.
+    ignore:
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
