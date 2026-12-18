@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
 
-ARG NODE_IMAGE=node:24.22.3-alpine3.24
+FROM node:24.22.3-alpine3.24 AS base
 
 # --- Build stage: bundle client JS with webpack (dev dependencies stay here) ---
-FROM ${NODE_IMAGE} AS build
+FROM base AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -12,13 +12,13 @@ COPY src/script ./src/script
 RUN npm run build
 
 # --- Production dependencies only ---
-FROM ${NODE_IMAGE} AS deps
+FROM base AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
 
 # --- Runtime stage ---
-FROM ${NODE_IMAGE}
+FROM base
 ENV NODE_ENV=production \
     PORT=3032
 WORKDIR /app
