@@ -45,3 +45,11 @@ The image is a multi-stage build that runs as a non-root user without npm. The c
 with a read-only filesystem, no capabilities and resource limits. The container needs outbound
 HTTPS to `date.nager.at` for public holidays; without it the calculators still work and say that
 holidays could not be loaded.
+
+The build also installs the latest Alpine security fixes, but Docker reuses that step from its cache
+until the base image changes. To pick up newer fixes in between, rebuild without the cache:
+
+```sh
+docker compose build --no-cache
+docker compose up -d
+```
