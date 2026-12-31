@@ -23,6 +23,9 @@ ENV NODE_ENV=production \
     PORT=3032
 WORKDIR /app
 
+# Security fixes Alpine published after the base image was built.
+RUN apk upgrade --no-cache
+
 # Remove npm/corepack/yarn from the runtime image: not needed to run the app,
 # and they carry their own dependency trees (and CVEs).
 RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx \
